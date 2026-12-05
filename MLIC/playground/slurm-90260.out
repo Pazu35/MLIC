@@ -1,0 +1,13 @@
+/var/spool/slurm/slurmd/job90260/slurm_script: 4: source: Permission denied
+/var/spool/slurm/slurmd/job90260/slurm_script: 4: source: Permission denied
+mkdir -p failed for path /homes/o23gauvr/.config/matplotlib: [Errno 13] Permission denied: '/homes/o23gauvr/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-lz0on_9u because there was an issue with the default path (/homes/o23gauvr/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+Traceback (most recent call last):
+  File "/Odyssey/private/o23gauvr/code/MLIC/MLIC/playground/train.py", line 923, in <module>
+    loss_params["acoustic_matrix"] = np.load(env("ACOUSTIC_M"))["M"]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Odyssey/private/o23gauvr/miniforge3/envs/fsc/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '160'

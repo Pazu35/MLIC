@@ -1,0 +1,747 @@
+/var/spool/slurm/slurmd/job91194/slurm_script: 4: source: Permission denied
+/var/spool/slurm/slurmd/job91194/slurm_script: 4: source: Permission denied
+mkdir -p failed for path /homes/o23gauvr/.config/matplotlib: [Errno 13] Permission denied: '/homes/o23gauvr/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-8q65dicg because there was an issue with the default path (/homes/o23gauvr/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+Managing NaNs for train/test DAs...
+Applying factor_64 padding/interpolation for train/test DAs...
+Selecting days for train/test DAs...
+Computing and applying normalization (normalize_per_split=True)...
+  Computing normalization stats from train split...
+  Computing normalization stats from val split...
+  Computing normalization stats from test split...
+Reconstructing normalized train/test DAs...
+Attaching season_idx and depth attributes to train/test DAs...
+Attaching SST data to train/test DAs...
+Storing final processed train/test DAs...
+Creating torch datasets for train/val/test DAs...
+Experiment configuration saved to: /Odyssey/private/o23gauvr/code/MLIC/experiments/back_to_the_future/ch3/FT_quad_r0.3_cr3000_96_160/fixed_weight_loss_96_160_1.0_CR_3000.0_enatl_natl__mean_std_along_depth/20261205_164024/experiment_config.log
+[INFO] loss_params: {'method': 'fixed_weight', 'loss_dict': {'recon': 1.0, 'weighted_recon': 0.0, 'deriv': 0.0, 'weighted_deriv': 0.0, 'curvature_recon': 0.0, 'soft_peak': 0.0, 'lsd': 0.0, 'wasserstein_peak': 0.0, 'soft_max_pos': 0.0, 'matched_extrema_pos': 0.0, 'local_extrema_pos': 0.0, 'prominence_recall': 0.0, 'acoustic_recon': 0.0, 'acoustic_quad': 1.0}, 'structure_params': {'search_m': 10.0, 'capture_m': 40.0, 'local_beta': 4.0, 'pos_scale_m': 50.0, 'prominence_scales_m': [10.0, 25.0, 50.0, 100.0], 'min_prominence_frac': 0.05}, 'extrema_method': 'minmax', 'cr_treshold': 3000.0, 'rate_reference_bits_per_level': None, 'recon_treshold': None, 'lmbda': 1.0, 'use_smoothl1': False, 'use_factor_weights': True, 'factor_warmup_epochs': 1, 'acoustic_matrix': array([[0.00020027, 0.00021485, 0.00024408, ..., 0.        , 0.        ,
+        0.        ],
+       [0.00021485, 0.0002305 , 0.00026186, ..., 0.        , 0.        ,
+        0.        ],
+       [0.00024408, 0.00026186, 0.00029748, ..., 0.        , 0.        ,
+        0.        ],
+       ...,
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ],
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ],
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ]], shape=(157, 157), dtype=float32)}
+/Odyssey/private/o23gauvr/miniforge3/envs/fsc/lib/python3.11/site-packages/torch/functional.py:513: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /opt/conda/conda-bld/pytorch_1720538435607/work/aten/src/ATen/native/TensorShape.cpp:3609.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[loss] terms with non-zero weight: {'recon': 1.0, 'acoustic_quad': 1.0}
+[ckpt] /Odyssey/private/o23gauvr/code/MLIC/experiments/back_to_the_future/cr_config/cr_3000/96_160/fixed_weight_loss_96_160_1.0_CR_3000.0_enatl_natl__mean_std_along_depth/20261031_191642/checkpoints/best_checkpoint_rmse.pth.tar: 0 missing, 0 unexpected keys; missing e.g. []; unexpected e.g. []
+26-12-05 16:40:27.031 - INFO: Namespace(experiment='back_to_the_future/ch3/FT_quad_r0.3_cr3000_96_160', dataset='/home/npr/dataset/', epochs=400, learning_rate=5e-06, num_workers=10, lmbda=1.0, metrics='mse', batch_size=4, test_batch_size=4, aux_learning_rate=0.001, loss_learning_rate=0.01, patch_size=[196, 256], gpu_id=0, cuda=True, save=True, seed=42.0, clip_max_norm=1.0, checkpoint='/Odyssey/private/o23gauvr/code/MLIC/experiments/back_to_the_future/cr_config/cr_3000/96_160/fixed_weight_loss_96_160_1.0_CR_3000.0_enatl_natl__mean_std_along_depth/20261031_191642/checkpoints/best_checkpoint_rmse.pth.tar', resume=False, world_size=1, dist_url='env://', gradient_accumulation_steps=1, grad_projection=False, grad_weighting=True, grad_weight_ratio=0.3, grad_weight_every=100, grad_weight_batches=4, verbose=False)
+26-12-05 16:40:27.031 - INFO: {'N': 96, 'M': 160, 'slice_num': 5, 'context_window': 5, 'act': <class 'torch.nn.modules.activation.GELU'>, 'transform_only': False, 'enable_channel_context': True, 'enable_local_context': True, 'enable_global_inter_context': True, 'enable_global_intra_context': True, 'add_seasons': {'use': False, 'mode': 'embed'}, 'add_sst': False, 'output_low_band_filter_use': False, 'output_low_band_filter_mode': 'learnable_gauss', 'in_channels': 157}
+26-12-05 16:40:27.031 - INFO: MLICPlusPlus(
+  (entropy_bottleneck): EntropyBottleneck(
+    (likelihood_lower_bound): LowerBound()
+    (matrices): ParameterList(
+        (0): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (1): Parameter containing: [torch.float32 of size 96x3x3 (cuda:0)]
+        (2): Parameter containing: [torch.float32 of size 96x3x3 (cuda:0)]
+        (3): Parameter containing: [torch.float32 of size 96x3x3 (cuda:0)]
+        (4): Parameter containing: [torch.float32 of size 96x1x3 (cuda:0)]
+    )
+    (biases): ParameterList(
+        (0): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (1): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (2): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (3): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (4): Parameter containing: [torch.float32 of size 96x1x1 (cuda:0)]
+    )
+    (factors): ParameterList(
+        (0): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (1): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (2): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+        (3): Parameter containing: [torch.float32 of size 96x3x1 (cuda:0)]
+    )
+  )
+  (learnable_output_lpf): LearnableFIRLowpass()
+  (learnable_output_dogs): LearnableDoGSmoother()
+  (learnable_output_gauss): LearnableGaussianSmoother()
+  (g_a): AnalysisTransform(
+    (analysis_transform): Sequential(
+      (0): ResidualBlockWithStride(
+        (conv1): Conv2d(157, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (gdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (skip): Conv2d(157, 96, kernel_size=(1, 1), stride=(2, 2))
+      )
+      (1): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (2): ResidualBlockWithStride(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (gdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (skip): Conv2d(96, 96, kernel_size=(1, 1), stride=(2, 2))
+      )
+      (3): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (4): ResidualBlockWithStride(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (gdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (skip): Conv2d(96, 96, kernel_size=(1, 1), stride=(2, 2))
+      )
+      (5): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (6): Conv2d(96, 160, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    )
+  )
+  (g_s): SynthesisTransform(
+    (synthesis_transform): Sequential(
+      (0): ResidualBlock(
+        (conv1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (1): ResidualBlockUpsample(
+        (subpel_conv): Sequential(
+          (0): Conv2d(160, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+        (act): GELU(approximate='none')
+        (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (igdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (upsample): Sequential(
+          (0): Conv2d(160, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+      )
+      (2): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (3): ResidualBlockUpsample(
+        (subpel_conv): Sequential(
+          (0): Conv2d(96, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+        (act): GELU(approximate='none')
+        (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (igdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (upsample): Sequential(
+          (0): Conv2d(96, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+      )
+      (4): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (5): ResidualBlockUpsample(
+        (subpel_conv): Sequential(
+          (0): Conv2d(96, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+        (act): GELU(approximate='none')
+        (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (igdn): GDN(
+          (beta_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+          (gamma_reparam): NonNegativeParametrizer(
+            (lower_bound): LowerBound()
+          )
+        )
+        (upsample): Sequential(
+          (0): Conv2d(96, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+          (1): PixelShuffle(upscale_factor=2)
+        )
+      )
+      (6): ResidualBlock(
+        (conv1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (act): GELU(approximate='none')
+        (conv2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+      (7): Sequential(
+        (0): Conv2d(96, 628, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): PixelShuffle(upscale_factor=2)
+      )
+    )
+  )
+  (h_a): HyperAnalysis(
+    (reduction): Sequential(
+      (0): Conv2d(160, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): GELU(approximate='none')
+      (2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (3): GELU(approximate='none')
+      (4): Conv2d(96, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+      (5): GELU(approximate='none')
+      (6): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (7): GELU(approximate='none')
+      (8): Conv2d(96, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    )
+  )
+  (h_s): HyperSynthesis(
+    (increase): Sequential(
+      (0): Conv2d(96, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): GELU(approximate='none')
+      (2): Sequential(
+        (0): Conv2d(160, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): PixelShuffle(upscale_factor=2)
+      )
+      (3): GELU(approximate='none')
+      (4): Conv2d(160, 240, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (5): GELU(approximate='none')
+      (6): Sequential(
+        (0): Conv2d(240, 960, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): PixelShuffle(upscale_factor=2)
+      )
+      (7): GELU(approximate='none')
+      (8): Conv2d(240, 320, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    )
+  )
+  (gaussian_conditional): GaussianConditional(
+    (likelihood_lower_bound): LowerBound()
+    (lower_bound_scale): LowerBound()
+  )
+  (local_context): ModuleList(
+    (0-4): 5 x LocalContext(
+      (qkv_proj): Linear(in_features=32, out_features=96, bias=True)
+      (unfold): Unfold(kernel_size=5, dilation=1, padding=2, stride=1)
+      (softmax): Softmax(dim=-1)
+      (proj): Linear(in_features=64, out_features=64, bias=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=64, out_features=128, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=128, out_features=64, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm1): LayerNorm((32,), eps=1e-05, elementwise_affine=True)
+      (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (fusion): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    )
+  )
+  (channel_context): ModuleList(
+    (0): None
+    (1): ChannelContext(
+      (fushion): Sequential(
+        (0): Conv2d(32, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(192, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (2): ChannelContext(
+      (fushion): Sequential(
+        (0): Conv2d(64, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(192, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (3): ChannelContext(
+      (fushion): Sequential(
+        (0): Conv2d(96, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(192, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (4): ChannelContext(
+      (fushion): Sequential(
+        (0): Conv2d(128, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(192, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+  (global_inter_context): ModuleList(
+    (0): None
+    (1): LinearGlobalInterContext(
+      (keys): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (queries): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (values): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (reprojection): Conv2d(32, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+      (mlp): Sequential(
+        (0): Conv2d(96, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (skip): Conv2d(96, 64, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (2): LinearGlobalInterContext(
+      (keys): Sequential(
+        (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+      )
+      (queries): Sequential(
+        (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+      )
+      (values): Sequential(
+        (0): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+      )
+      (reprojection): Conv2d(64, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+      (mlp): Sequential(
+        (0): Conv2d(96, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (skip): Conv2d(96, 64, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (3): LinearGlobalInterContext(
+      (keys): Sequential(
+        (0): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+      )
+      (queries): Sequential(
+        (0): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+      )
+      (values): Sequential(
+        (0): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+      )
+      (reprojection): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+      (mlp): Sequential(
+        (0): Conv2d(96, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (skip): Conv2d(96, 64, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (4): LinearGlobalInterContext(
+      (keys): Sequential(
+        (0): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+      )
+      (queries): Sequential(
+        (0): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+      )
+      (values): Sequential(
+        (0): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+      )
+      (reprojection): Conv2d(128, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+      (mlp): Sequential(
+        (0): Conv2d(96, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (skip): Conv2d(96, 64, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+  (global_intra_context): ModuleList(
+    (0): None
+    (1-4): 4 x LinearGlobalIntraContext(
+      (keys): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (queries): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (values): Sequential(
+        (0): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (1): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+      )
+      (reprojection): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+      (mlp): Sequential(
+        (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=128)
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+  )
+  (entropy_parameters_anchor): ModuleList(
+    (0): EntropyParameters(
+      (fusion): Sequential(
+        (0): Conv2d(320, 320, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(320, 256, kernel_size=(1, 1), stride=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1))
+        (5): GELU(approximate='none')
+        (6): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+    (1-4): 4 x EntropyParameters(
+      (fusion): Sequential(
+        (0): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(320, 256, kernel_size=(1, 1), stride=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1))
+        (5): GELU(approximate='none')
+        (6): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+  )
+  (entropy_parameters_nonanchor): ModuleList(
+    (0): EntropyParameters(
+      (fusion): Sequential(
+        (0): Conv2d(384, 320, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(320, 256, kernel_size=(1, 1), stride=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1))
+        (5): GELU(approximate='none')
+        (6): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+    (1-4): 4 x EntropyParameters(
+      (fusion): Sequential(
+        (0): Conv2d(640, 320, kernel_size=(1, 1), stride=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(320, 256, kernel_size=(1, 1), stride=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1))
+        (5): GELU(approximate='none')
+        (6): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+  )
+  (lrp_anchor): ModuleList(
+    (0): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(192, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (1): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(224, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (2): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(256, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (3): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(288, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (4): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(320, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+  (lrp_nonanchor): ModuleList(
+    (0): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(192, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (1): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(224, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (2): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(256, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (3): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(288, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (4): LatentResidualPrediction(
+      (lrp_transform): Sequential(
+        (0): Conv2d(320, 224, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): GELU(approximate='none')
+        (2): Conv2d(224, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (3): GELU(approximate='none')
+        (4): Conv2d(128, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+)
+26-12-05 16:40:27.035 - INFO: Adam (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    initial_lr: 5e-06
+    lr: 5e-06
+    maximize: False
+    weight_decay: 0
+)
+26-12-05 16:40:27.036 - INFO: Computing initial compression rate...
+/Odyssey/private/o23gauvr/code/compressai/compressai/entropy_models/entropy_models.py:630: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /homes/o23gauvr/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /opt/conda/conda-bld/pytorch_1720538435607/work/aten/src/ATen/native/cuda/jit_utils.cpp:1442.)
+  cumulative = torch.erfc(const * inputs)
+26-12-05 16:40:29.924 - INFO: ==================================================
+26-12-05 16:40:29.925 - INFO: INITIAL COMPRESSION METRICS
+26-12-05 16:40:29.925 - INFO: ==================================================
+26-12-05 16:40:29.925 - INFO: Average Bits Per Element: 0.011859
+26-12-05 16:40:29.925 - INFO: Average Compression Rate: 674.59x
+26-12-05 16:40:29.925 - INFO: Total compressed bits: 1830298.66
+26-12-05 16:40:29.925 - INFO: Total original bits: 1234698240.00
+26-12-05 16:40:29.925 - INFO: ==================================================
+26-12-05 16:40:29.946 - INFO: Gradient remedies: projection=False, weighting=True (ratio=0.3, every=100, batches=4)
+Training Progress:   0%|          | 0/400 [00:00<?, ?epoch/s]26-12-05 16:40:29.947 - INFO: Learning rate: 5e-06
+26-12-05 16:40:45.917 - INFO: Train epoch 0: bpp_loss: 0 | recon_loss: 0.00323904 | acoustic_quad_loss: 2.42276 | loss: 0.00323904
+/Odyssey/private/o23gauvr/code/MLIC/MLIC/utils/metrics.py:90: RuntimeWarning: invalid value encountered in divide
+  recall_score = np.where(recall_den == 0, 0, num_true_positives / recall_den)
+/Odyssey/private/o23gauvr/code/MLIC/MLIC/utils/metrics.py:94: RuntimeWarning: invalid value encountered in divide
+  f1_score = np.where(sum_scores == 0, 0, 2 * (precision_score * recall_score) / sum_scores)
+26-12-05 16:40:55.693 - INFO: Validation epoch 0: Average losses: Loss: 0.6041 | Deriv loss: 0.034540 | F1 Score: 0.483159 | PSNR: 51.331094 | RMSE: 0.693646 | RMSE crop: 0.660062 | ECS: 23.000340 | bpp_loss: 0.1204 | recon_loss: 0.4837 | weighted_recon_loss: 0.4445 | deriv_loss: 0.0345 | lsd_loss: 146042062.8571 | weighted_deriv_loss: 0.0329 | curvature_recon_loss: 0.7203 | soft_peak_loss: 1.1631 | wasserstein_peak_loss: 0.0278 | soft_max_pos_loss: 1.1973 | matched_extrema_pos_loss: 1.7183 | local_extrema_pos_loss: 0.0317 | prominence_recall_loss: 0.1401 | acoustic_quad_loss: 10.7639 | loss: 0.6041 
+/Odyssey/private/o23gauvr/miniforge3/envs/fsc/lib/python3.11/site-packages/torch/optim/lr_scheduler.py:232: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+26-12-05 16:40:58.705 - INFO: best checkpoint (loss) saved.
+26-12-05 16:40:59.769 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:41:00.587 - INFO: best checkpoint (f1) saved.
+26-12-05 16:41:01.498 - INFO: best checkpoint (bpp_loss) saved.
+26-12-05 16:41:02.335 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:41:03.103 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   0%|          | 1/400 [00:33<3:40:29, 33.16s/epoch]26-12-05 16:41:03.104 - INFO: Learning rate: 5e-06
+26-12-05 16:41:03.104 - INFO: Applying factor-based weights at epoch 1...
+26-12-05 16:41:03.107 - INFO: Computing factor-based weights on validation batch...
+26-12-05 16:41:06.175 - INFO: Factor-based weights applied:
+26-12-05 16:41:06.176 - INFO:   Mean magnitudes: {'recon': 0.003109374432824552, 'acoustic_quad': 2.3694273710250853}
+26-12-05 16:41:06.176 - INFO:   Normalization factors: {'recon': 1.0, 'acoustic_quad': 0.0013122894041184912}
+26-12-05 16:41:06.176 - INFO:   Active weights: {'recon': 1.0, 'acoustic_quad': 0.0013122894041184912}
+26-12-05 16:41:08.700 - INFO: Gradient-norm weights (target |grad| = 0.3 x recon's, 4 batches): {'acoustic_quad': 0.00010100170358819293}
+26-12-05 16:41:22.503 - INFO: Train epoch 1: bpp_loss: 1.18821e-06 | recon_loss: 0.00326185 | acoustic_quad_loss: 2.49803 | loss: 0.00351534
+26-12-05 16:41:31.743 - INFO: Validation epoch 1: Average losses: Loss: 0.5423 | Deriv loss: 0.033306 | F1 Score: 0.484812 | PSNR: 51.438652 | RMSE: 0.685333 | RMSE crop: 0.653301 | ECS: 22.670588 | bpp_loss: 0.0687 | recon_loss: 0.4725 | weighted_recon_loss: 0.4337 | deriv_loss: 0.0333 | lsd_loss: 142520410.2857 | weighted_deriv_loss: 0.0317 | curvature_recon_loss: 0.7091 | soft_peak_loss: 1.1495 | wasserstein_peak_loss: 0.0267 | soft_max_pos_loss: 1.3964 | matched_extrema_pos_loss: 1.6924 | local_extrema_pos_loss: 0.0305 | prominence_recall_loss: 0.1426 | acoustic_quad_loss: 10.5593 | loss: 0.5423 
+26-12-05 16:41:33.546 - INFO: best checkpoint (loss) saved.
+26-12-05 16:41:34.528 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:41:35.410 - INFO: best checkpoint (f1) saved.
+26-12-05 16:41:36.220 - INFO: best checkpoint (bpp_loss) saved.
+26-12-05 16:41:37.006 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:41:37.841 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   0%|          | 2/400 [01:07<3:46:06, 34.09s/epoch]26-12-05 16:41:37.842 - INFO: Learning rate: 5e-06
+26-12-05 16:41:51.537 - INFO: Train epoch 2: bpp_loss: 0 | recon_loss: 0.00324665 | acoustic_quad_loss: 2.4592 | loss: 0.00349503
+26-12-05 16:42:00.735 - INFO: Validation epoch 2: Average losses: Loss: 0.5521 | Deriv loss: 0.033628 | F1 Score: 0.484781 | PSNR: 51.431371 | RMSE: 0.685779 | RMSE crop: 0.653406 | ECS: 23.262268 | bpp_loss: 0.0781 | recon_loss: 0.4729 | weighted_recon_loss: 0.4333 | deriv_loss: 0.0336 | lsd_loss: 143263403.4286 | weighted_deriv_loss: 0.0320 | curvature_recon_loss: 0.7127 | soft_peak_loss: 1.1714 | wasserstein_peak_loss: 0.0280 | soft_max_pos_loss: 1.3805 | matched_extrema_pos_loss: 1.6484 | local_extrema_pos_loss: 0.0311 | prominence_recall_loss: 0.1442 | acoustic_quad_loss: 10.3688 | loss: 0.5521 
+Training Progress:   1%|          | 3/400 [01:31<3:14:12, 29.35s/epoch]26-12-05 16:42:01.561 - INFO: Learning rate: 5e-06
+26-12-05 16:42:14.940 - INFO: Train epoch 3: bpp_loss: 0 | recon_loss: 0.00321875 | acoustic_quad_loss: 2.40251 | loss: 0.00346141
+26-12-05 16:42:24.164 - INFO: Validation epoch 3: Average losses: Loss: 0.5584 | Deriv loss: 0.033763 | F1 Score: 0.484023 | PSNR: 51.452951 | RMSE: 0.683971 | RMSE crop: 0.651558 | ECS: 22.594391 | bpp_loss: 0.0870 | recon_loss: 0.4703 | weighted_recon_loss: 0.4308 | deriv_loss: 0.0338 | lsd_loss: 138979624.0000 | weighted_deriv_loss: 0.0321 | curvature_recon_loss: 0.6995 | soft_peak_loss: 1.1174 | wasserstein_peak_loss: 0.0267 | soft_max_pos_loss: 1.2579 | matched_extrema_pos_loss: 1.6731 | local_extrema_pos_loss: 0.0306 | prominence_recall_loss: 0.1397 | acoustic_quad_loss: 10.4202 | loss: 0.5584 
+26-12-05 16:42:25.845 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:42:26.660 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:42:27.465 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   1%|          | 4/400 [01:57<3:04:44, 27.99s/epoch]26-12-05 16:42:27.466 - INFO: Learning rate: 5e-06
+26-12-05 16:42:40.994 - INFO: Train epoch 4: bpp_loss: 0 | recon_loss: 0.00321859 | acoustic_quad_loss: 2.38826 | loss: 0.00345981
+26-12-05 16:42:50.338 - INFO: Validation epoch 4: Average losses: Loss: 0.5759 | Deriv loss: 0.034142 | F1 Score: 0.483648 | PSNR: 51.368011 | RMSE: 0.690917 | RMSE crop: 0.658600 | ECS: 22.573370 | bpp_loss: 0.0946 | recon_loss: 0.4802 | weighted_recon_loss: 0.4412 | deriv_loss: 0.0341 | lsd_loss: 137665620.5714 | weighted_deriv_loss: 0.0325 | curvature_recon_loss: 0.7138 | soft_peak_loss: 1.1507 | wasserstein_peak_loss: 0.0269 | soft_max_pos_loss: 1.2444 | matched_extrema_pos_loss: 1.6804 | local_extrema_pos_loss: 0.0307 | prominence_recall_loss: 0.1415 | acoustic_quad_loss: 10.4621 | loss: 0.5759 
+26-12-05 16:42:52.342 - INFO: best checkpoint (ecs) saved.
+Training Progress:   1%|▏         | 5/400 [02:22<2:56:53, 26.87s/epoch]26-12-05 16:42:52.343 - INFO: Learning rate: 5e-06
+26-12-05 16:43:05.715 - INFO: Train epoch 5: bpp_loss: 0.000100509 | recon_loss: 0.00353614 | acoustic_quad_loss: 2.94177 | loss: 0.00393377
+26-12-05 16:43:14.965 - INFO: Validation epoch 5: Average losses: Loss: 0.5240 | Deriv loss: 0.032379 | F1 Score: 0.485673 | PSNR: 51.508207 | RMSE: 0.679900 | RMSE crop: 0.647177 | ECS: 22.508345 | bpp_loss: 0.0579 | recon_loss: 0.4650 | weighted_recon_loss: 0.4260 | deriv_loss: 0.0324 | lsd_loss: 142861385.1429 | weighted_deriv_loss: 0.0308 | curvature_recon_loss: 0.7022 | soft_peak_loss: 1.1158 | wasserstein_peak_loss: 0.0268 | soft_max_pos_loss: 1.2747 | matched_extrema_pos_loss: 1.6625 | local_extrema_pos_loss: 0.0304 | prominence_recall_loss: 0.1412 | acoustic_quad_loss: 10.1884 | loss: 0.5240 
+26-12-05 16:43:16.628 - INFO: best checkpoint (loss) saved.
+26-12-05 16:43:17.477 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:43:18.289 - INFO: best checkpoint (f1) saved.
+26-12-05 16:43:19.184 - INFO: best checkpoint (bpp_loss) saved.
+26-12-05 16:43:19.959 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:43:21.230 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   2%|▏         | 6/400 [02:51<3:00:56, 27.56s/epoch]26-12-05 16:43:21.232 - INFO: Learning rate: 5e-06
+26-12-05 16:43:36.313 - INFO: Train epoch 6: bpp_loss: 0 | recon_loss: 0.00327793 | acoustic_quad_loss: 2.47415 | loss: 0.00352783
+26-12-05 16:43:45.708 - INFO: Validation epoch 6: Average losses: Loss: 0.5260 | Deriv loss: 0.032621 | F1 Score: 0.485498 | PSNR: 51.529380 | RMSE: 0.678072 | RMSE crop: 0.645628 | ECS: 22.374710 | bpp_loss: 0.0626 | recon_loss: 0.4623 | weighted_recon_loss: 0.4236 | deriv_loss: 0.0326 | lsd_loss: 141067312.0000 | weighted_deriv_loss: 0.0310 | curvature_recon_loss: 0.6976 | soft_peak_loss: 1.1207 | wasserstein_peak_loss: 0.0264 | soft_max_pos_loss: 1.3662 | matched_extrema_pos_loss: 1.6686 | local_extrema_pos_loss: 0.0301 | prominence_recall_loss: 0.1415 | acoustic_quad_loss: 10.0873 | loss: 0.5260 
+26-12-05 16:43:47.393 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:43:48.208 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:43:49.035 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   2%|▏         | 7/400 [03:19<3:01:01, 27.64s/epoch]26-12-05 16:43:49.036 - INFO: Learning rate: 4.9953110510839204e-06
+26-12-05 16:44:02.655 - INFO: Train epoch 7: bpp_loss: 0 | recon_loss: 0.00326909 | acoustic_quad_loss: 2.47057 | loss: 0.00351862
+26-12-05 16:44:12.227 - INFO: Validation epoch 7: Average losses: Loss: 0.5333 | Deriv loss: 0.032923 | F1 Score: 0.485122 | PSNR: 51.524812 | RMSE: 0.678379 | RMSE crop: 0.645927 | ECS: 22.746664 | bpp_loss: 0.0696 | recon_loss: 0.4627 | weighted_recon_loss: 0.4240 | deriv_loss: 0.0329 | lsd_loss: 140959722.2857 | weighted_deriv_loss: 0.0313 | curvature_recon_loss: 0.6964 | soft_peak_loss: 1.1138 | wasserstein_peak_loss: 0.0268 | soft_max_pos_loss: 1.3790 | matched_extrema_pos_loss: 1.6905 | local_extrema_pos_loss: 0.0304 | prominence_recall_loss: 0.1415 | acoustic_quad_loss: 10.1894 | loss: 0.5333 
+Training Progress:   2%|▏         | 8/400 [03:43<2:53:12, 26.51s/epoch]26-12-05 16:44:13.138 - INFO: Learning rate: 4.990486492895106e-06
+26-12-05 16:44:26.837 - INFO: Train epoch 8: bpp_loss: 0 | recon_loss: 0.00324684 | acoustic_quad_loss: 2.41993 | loss: 0.00349125
+26-12-05 16:44:36.042 - INFO: Validation epoch 8: Average losses: Loss: 0.5398 | Deriv loss: 0.033113 | F1 Score: 0.485653 | PSNR: 51.527063 | RMSE: 0.678233 | RMSE crop: 0.645903 | ECS: 22.361088 | bpp_loss: 0.0763 | recon_loss: 0.4625 | weighted_recon_loss: 0.4232 | deriv_loss: 0.0331 | lsd_loss: 136844300.5714 | weighted_deriv_loss: 0.0315 | curvature_recon_loss: 0.6944 | soft_peak_loss: 1.1128 | wasserstein_peak_loss: 0.0267 | soft_max_pos_loss: 1.2029 | matched_extrema_pos_loss: 1.6785 | local_extrema_pos_loss: 0.0307 | prominence_recall_loss: 0.1425 | acoustic_quad_loss: 9.9689 | loss: 0.5398 
+26-12-05 16:44:37.748 - INFO: best checkpoint (ecs) saved.
+Training Progress:   2%|▏         | 9/400 [04:07<2:48:53, 25.92s/epoch]26-12-05 16:44:37.749 - INFO: Learning rate: 4.985526821328185e-06
+26-12-05 16:44:52.230 - INFO: Train epoch 9: bpp_loss: 6.62544e-05 | recon_loss: 0.00337831 | acoustic_quad_loss: 2.59194 | loss: 0.00370636
+26-12-05 16:45:01.545 - INFO: Validation epoch 9: Average losses: Loss: 0.4901 | Deriv loss: 0.031492 | F1 Score: 0.487598 | PSNR: 51.472358 | RMSE: 0.682355 | RMSE crop: 0.651385 | ECS: 21.941504 | bpp_loss: 0.0212 | recon_loss: 0.4679 | weighted_recon_loss: 0.4292 | deriv_loss: 0.0315 | lsd_loss: 156389744.0000 | weighted_deriv_loss: 0.0300 | curvature_recon_loss: 0.7017 | soft_peak_loss: 1.1679 | wasserstein_peak_loss: 0.0267 | soft_max_pos_loss: 1.2885 | matched_extrema_pos_loss: 1.6220 | local_extrema_pos_loss: 0.0302 | prominence_recall_loss: 0.1447 | acoustic_quad_loss: 10.3035 | loss: 0.4901 
+26-12-05 16:45:03.281 - INFO: best checkpoint (loss) saved.
+26-12-05 16:45:04.110 - INFO: best checkpoint (ecs) saved.
+26-12-05 16:45:04.937 - INFO: best checkpoint (f1) saved.
+26-12-05 16:45:05.772 - INFO: best checkpoint (bpp_loss) saved.
+Training Progress:   2%|▎         | 10/400 [04:35<2:52:41, 26.57s/epoch]26-12-05 16:45:05.773 - INFO: Learning rate: 4.980432541121584e-06
+26-12-05 16:45:19.399 - INFO: Train epoch 10: bpp_loss: 0 | recon_loss: 0.00331386 | acoustic_quad_loss: 2.49892 | loss: 0.00356625
+26-12-05 16:45:28.583 - INFO: Validation epoch 10: Average losses: Loss: 0.4980 | Deriv loss: 0.031936 | F1 Score: 0.486692 | PSNR: 51.504547 | RMSE: 0.679838 | RMSE crop: 0.647188 | ECS: 22.421415 | bpp_loss: 0.0325 | recon_loss: 0.4645 | weighted_recon_loss: 0.4247 | deriv_loss: 0.0319 | lsd_loss: 141637544.0000 | weighted_deriv_loss: 0.0304 | curvature_recon_loss: 0.7010 | soft_peak_loss: 1.1235 | wasserstein_peak_loss: 0.0270 | soft_max_pos_loss: 1.2427 | matched_extrema_pos_loss: 1.6572 | local_extrema_pos_loss: 0.0306 | prominence_recall_loss: 0.1448 | acoustic_quad_loss: 10.2216 | loss: 0.4980 
+Training Progress:   3%|▎         | 11/400 [04:59<2:46:41, 25.71s/epoch]26-12-05 16:45:29.539 - INFO: Learning rate: 4.975204165800676e-06
+26-12-05 16:45:42.829 - INFO: Train epoch 11: bpp_loss: 0 | recon_loss: 0.00327068 | acoustic_quad_loss: 2.45236 | loss: 0.00351837
+26-12-05 16:45:52.028 - INFO: Validation epoch 11: Average losses: Loss: 0.5106 | Deriv loss: 0.032317 | F1 Score: 0.486153 | PSNR: 51.489487 | RMSE: 0.681050 | RMSE crop: 0.648499 | ECS: 22.642761 | bpp_loss: 0.0433 | recon_loss: 0.4662 | weighted_recon_loss: 0.4258 | deriv_loss: 0.0323 | lsd_loss: 137057675.4286 | weighted_deriv_loss: 0.0307 | curvature_recon_loss: 0.7015 | soft_peak_loss: 1.1165 | wasserstein_peak_loss: 0.0269 | soft_max_pos_loss: 1.2689 | matched_extrema_pos_loss: 1.6823 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1411 | acoustic_quad_loss: 10.2298 | loss: 0.5106 
+Training Progress:   3%|▎         | 12/400 [05:23<2:42:05, 25.06s/epoch]26-12-05 16:45:53.127 - INFO: Learning rate: 4.969842217620425e-06
+26-12-05 16:46:06.215 - INFO: Train epoch 12: bpp_loss: 0 | recon_loss: 0.00325615 | acoustic_quad_loss: 2.43334 | loss: 0.00350192
+26-12-05 16:46:15.485 - INFO: Validation epoch 12: Average losses: Loss: 0.5198 | Deriv loss: 0.032572 | F1 Score: 0.486164 | PSNR: 51.486591 | RMSE: 0.681318 | RMSE crop: 0.648560 | ECS: 22.853838 | bpp_loss: 0.0522 | recon_loss: 0.4666 | weighted_recon_loss: 0.4274 | deriv_loss: 0.0326 | lsd_loss: 135456569.1429 | weighted_deriv_loss: 0.0310 | curvature_recon_loss: 0.7012 | soft_peak_loss: 1.1400 | wasserstein_peak_loss: 0.0273 | soft_max_pos_loss: 1.3024 | matched_extrema_pos_loss: 1.6870 | local_extrema_pos_loss: 0.0311 | prominence_recall_loss: 0.1424 | acoustic_quad_loss: 10.1939 | loss: 0.5198 
+Training Progress:   3%|▎         | 13/400 [05:46<2:37:59, 24.49s/epoch]26-12-05 16:46:16.307 - INFO: Learning rate: 4.964347227507503e-06
+26-12-05 16:46:30.608 - INFO: Train epoch 13: bpp_loss: 0 | recon_loss: 0.00325398 | acoustic_quad_loss: 2.41974 | loss: 0.00349838
+26-12-05 16:46:39.854 - INFO: Validation epoch 13: Average losses: Loss: 0.5261 | Deriv loss: 0.032838 | F1 Score: 0.485618 | PSNR: 51.505339 | RMSE: 0.679827 | RMSE crop: 0.646743 | ECS: 22.759411 | bpp_loss: 0.0606 | recon_loss: 0.4645 | weighted_recon_loss: 0.4261 | deriv_loss: 0.0328 | lsd_loss: 131614144.0000 | weighted_deriv_loss: 0.0313 | curvature_recon_loss: 0.6954 | soft_peak_loss: 1.1382 | wasserstein_peak_loss: 0.0271 | soft_max_pos_loss: 1.2347 | matched_extrema_pos_loss: 1.6981 | local_extrema_pos_loss: 0.0307 | prominence_recall_loss: 0.1413 | acoustic_quad_loss: 9.8873 | loss: 0.5261 
+Training Progress:   4%|▎         | 14/400 [06:10<2:37:33, 24.49s/epoch]26-12-05 16:46:40.788 - INFO: Learning rate: 4.958719735001903e-06
+26-12-05 16:46:54.190 - INFO: Train epoch 14: bpp_loss: 0 | recon_loss: 0.00325195 | acoustic_quad_loss: 2.4194 | loss: 0.00349631
+26-12-05 16:47:03.427 - INFO: Validation epoch 14: Average losses: Loss: 0.5371 | Deriv loss: 0.032963 | F1 Score: 0.484440 | PSNR: 51.483700 | RMSE: 0.681692 | RMSE crop: 0.649214 | ECS: 22.476793 | bpp_loss: 0.0687 | recon_loss: 0.4673 | weighted_recon_loss: 0.4265 | deriv_loss: 0.0330 | lsd_loss: 134352534.8571 | weighted_deriv_loss: 0.0314 | curvature_recon_loss: 0.6982 | soft_peak_loss: 1.1213 | wasserstein_peak_loss: 0.0267 | soft_max_pos_loss: 1.2674 | matched_extrema_pos_loss: 1.6840 | local_extrema_pos_loss: 0.0307 | prominence_recall_loss: 0.1388 | acoustic_quad_loss: 10.2395 | loss: 0.5371 
+Training Progress:   4%|▍         | 15/400 [06:34<2:35:15, 24.20s/epoch]26-12-05 16:47:04.302 - INFO: Learning rate: 4.952960288198046e-06
+26-12-05 16:47:17.414 - INFO: Train epoch 15: bpp_loss: 0 | recon_loss: 0.00324555 | acoustic_quad_loss: 2.40029 | loss: 0.00348798
+26-12-05 16:47:26.818 - INFO: Validation epoch 15: Average losses: Loss: 0.5342 | Deriv loss: 0.033139 | F1 Score: 0.485252 | PSNR: 51.575365 | RMSE: 0.674617 | RMSE crop: 0.642052 | ECS: 22.448277 | bpp_loss: 0.0754 | recon_loss: 0.4578 | weighted_recon_loss: 0.4190 | deriv_loss: 0.0331 | lsd_loss: 140099880.0000 | weighted_deriv_loss: 0.0315 | curvature_recon_loss: 0.6921 | soft_peak_loss: 1.1479 | wasserstein_peak_loss: 0.0266 | soft_max_pos_loss: 1.4126 | matched_extrema_pos_loss: 1.6931 | local_extrema_pos_loss: 0.0301 | prominence_recall_loss: 0.1425 | acoustic_quad_loss: 9.8871 | loss: 0.5342 
+26-12-05 16:47:28.734 - INFO: best checkpoint (rmse) saved.
+26-12-05 16:47:29.705 - INFO: best checkpoint (rmse within the rate budget) saved.
+Training Progress:   4%|▍         | 16/400 [06:59<2:37:10, 24.56s/epoch]26-12-05 16:47:29.706 - INFO: Learning rate: 4.9470694436853986e-06
+26-12-05 16:47:43.431 - INFO: Train epoch 16: bpp_loss: 2.42902e-05 | recon_loss: 0.00322797 | acoustic_quad_loss: 2.38432 | loss: 0.00349308
+26-12-05 16:47:52.830 - INFO: Validation epoch 16: Average losses: Loss: 0.5489 | Deriv loss: 0.033027 | F1 Score: 0.485720 | PSNR: 51.287974 | RMSE: 0.697057 | RMSE crop: 0.665201 | ECS: 22.989336 | bpp_loss: 0.0594 | recon_loss: 0.4884 | weighted_recon_loss: 0.4507 | deriv_loss: 0.0330 | lsd_loss: 168220523.4286 | weighted_deriv_loss: 0.0315 | curvature_recon_loss: 0.7205 | soft_peak_loss: 1.1678 | wasserstein_peak_loss: 0.0275 | soft_max_pos_loss: 1.2115 | matched_extrema_pos_loss: 1.7621 | local_extrema_pos_loss: 0.0304 | prominence_recall_loss: 0.1416 | acoustic_quad_loss: 11.0927 | loss: 0.5489 
+Training Progress:   4%|▍         | 17/400 [07:23<2:36:08, 24.46s/epoch]26-12-05 16:47:53.938 - INFO: Learning rate: 4.941047766488585e-06
+26-12-05 16:48:07.254 - INFO: Train epoch 17: bpp_loss: 2.21055e-06 | recon_loss: 0.00341118 | acoustic_quad_loss: 2.66126 | loss: 0.00368219
+26-12-05 16:48:16.583 - INFO: Validation epoch 17: Average losses: Loss: 0.4984 | Deriv loss: 0.031874 | F1 Score: 0.485205 | PSNR: 51.443400 | RMSE: 0.684644 | RMSE crop: 0.651783 | ECS: 23.079172 | bpp_loss: 0.0262 | recon_loss: 0.4711 | weighted_recon_loss: 0.4309 | deriv_loss: 0.0319 | lsd_loss: 141042905.1429 | weighted_deriv_loss: 0.0303 | curvature_recon_loss: 0.7118 | soft_peak_loss: 1.1272 | wasserstein_peak_loss: 0.0277 | soft_max_pos_loss: 1.4368 | matched_extrema_pos_loss: 1.6889 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1406 | acoustic_quad_loss: 10.4616 | loss: 0.4984 
+Training Progress:   4%|▍         | 18/400 [07:48<2:34:59, 24.34s/epoch]26-12-05 16:48:18.011 - INFO: Learning rate: 4.93489583000702e-06
+26-12-05 16:48:31.135 - INFO: Train epoch 18: bpp_loss: 0 | recon_loss: 0.00328694 | acoustic_quad_loss: 2.45445 | loss: 0.00353484
+26-12-05 16:48:40.384 - INFO: Validation epoch 18: Average losses: Loss: 0.5050 | Deriv loss: 0.032171 | F1 Score: 0.485203 | PSNR: 51.481795 | RMSE: 0.681738 | RMSE crop: 0.648942 | ECS: 22.762278 | bpp_loss: 0.0367 | recon_loss: 0.4673 | weighted_recon_loss: 0.4279 | deriv_loss: 0.0322 | lsd_loss: 136716404.5714 | weighted_deriv_loss: 0.0306 | curvature_recon_loss: 0.7007 | soft_peak_loss: 1.1260 | wasserstein_peak_loss: 0.0271 | soft_max_pos_loss: 1.2926 | matched_extrema_pos_loss: 1.6870 | local_extrema_pos_loss: 0.0312 | prominence_recall_loss: 0.1398 | acoustic_quad_loss: 10.2095 | loss: 0.5050 
+Training Progress:   5%|▍         | 19/400 [08:11<2:32:44, 24.05s/epoch]26-12-05 16:48:41.392 - INFO: Learning rate: 4.928614215954061e-06
+26-12-05 16:48:54.944 - INFO: Train epoch 19: bpp_loss: 0 | recon_loss: 0.00325234 | acoustic_quad_loss: 2.39976 | loss: 0.00349472
+26-12-05 16:49:04.300 - INFO: Validation epoch 19: Average losses: Loss: 0.5061 | Deriv loss: 0.032495 | F1 Score: 0.486093 | PSNR: 51.566886 | RMSE: 0.675182 | RMSE crop: 0.642940 | ECS: 22.618574 | bpp_loss: 0.0467 | recon_loss: 0.4584 | weighted_recon_loss: 0.4196 | deriv_loss: 0.0325 | lsd_loss: 136304729.1429 | weighted_deriv_loss: 0.0309 | curvature_recon_loss: 0.6967 | soft_peak_loss: 1.1361 | wasserstein_peak_loss: 0.0266 | soft_max_pos_loss: 1.4121 | matched_extrema_pos_loss: 1.6712 | local_extrema_pos_loss: 0.0305 | prominence_recall_loss: 0.1465 | acoustic_quad_loss: 9.8114 | loss: 0.5061 
+Training Progress:   5%|▌         | 20/400 [08:35<2:31:50, 23.98s/epoch]26-12-05 16:49:05.183 - INFO: Learning rate: 4.922203514295677e-06
+26-12-05 16:49:19.291 - INFO: Train epoch 20: bpp_loss: 0 | recon_loss: 0.0032386 | acoustic_quad_loss: 2.38978 | loss: 0.00347998
+26-12-05 16:49:28.623 - INFO: Validation epoch 20: Average losses: Loss: 0.5205 | Deriv loss: 0.032763 | F1 Score: 0.485943 | PSNR: 51.516242 | RMSE: 0.679119 | RMSE crop: 0.646480 | ECS: 22.777798 | bpp_loss: 0.0558 | recon_loss: 0.4638 | weighted_recon_loss: 0.4252 | deriv_loss: 0.0328 | lsd_loss: 133688949.7143 | weighted_deriv_loss: 0.0312 | curvature_recon_loss: 0.6977 | soft_peak_loss: 1.1590 | wasserstein_peak_loss: 0.0271 | soft_max_pos_loss: 1.3596 | matched_extrema_pos_loss: 1.6894 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1428 | acoustic_quad_loss: 9.8923 | loss: 0.5205 
+Training Progress:   5%|▌         | 21/400 [08:59<2:32:21, 24.12s/epoch]26-12-05 16:49:29.639 - INFO: Learning rate: 4.915664323188657e-06
+26-12-05 16:49:43.616 - INFO: Train epoch 21: bpp_loss: 0 | recon_loss: 0.00325825 | acoustic_quad_loss: 2.44358 | loss: 0.00350506
+26-12-05 16:49:53.103 - INFO: Validation epoch 21: Average losses: Loss: 0.5379 | Deriv loss: 0.033015 | F1 Score: 0.484590 | PSNR: 51.433225 | RMSE: 0.685490 | RMSE crop: 0.652561 | ECS: 22.868027 | bpp_loss: 0.0645 | recon_loss: 0.4723 | weighted_recon_loss: 0.4319 | deriv_loss: 0.0330 | lsd_loss: 152365236.5714 | weighted_deriv_loss: 0.0314 | curvature_recon_loss: 0.7137 | soft_peak_loss: 1.1426 | wasserstein_peak_loss: 0.0274 | soft_max_pos_loss: 1.3479 | matched_extrema_pos_loss: 1.6398 | local_extrema_pos_loss: 0.0311 | prominence_recall_loss: 0.1422 | acoustic_quad_loss: 10.6695 | loss: 0.5379 
+Training Progress:   6%|▌         | 22/400 [09:24<2:33:30, 24.37s/epoch]26-12-05 16:49:54.578 - INFO: Learning rate: 4.9089972489183405e-06
+26-12-05 16:50:08.021 - INFO: Train epoch 22: bpp_loss: 0 | recon_loss: 0.00322567 | acoustic_quad_loss: 2.37838 | loss: 0.00346589
+26-12-05 16:50:17.344 - INFO: Validation epoch 22: Average losses: Loss: 0.5404 | Deriv loss: 0.033208 | F1 Score: 0.484262 | PSNR: 51.481157 | RMSE: 0.681815 | RMSE crop: 0.649395 | ECS: 22.732241 | bpp_loss: 0.0720 | recon_loss: 0.4674 | weighted_recon_loss: 0.4278 | deriv_loss: 0.0332 | lsd_loss: 129905896.0000 | weighted_deriv_loss: 0.0316 | curvature_recon_loss: 0.6996 | soft_peak_loss: 1.1341 | wasserstein_peak_loss: 0.0272 | soft_max_pos_loss: 1.2874 | matched_extrema_pos_loss: 1.6899 | local_extrema_pos_loss: 0.0308 | prominence_recall_loss: 0.1405 | acoustic_quad_loss: 9.9938 | loss: 0.5404 
+Training Progress:   6%|▌         | 23/400 [09:48<2:32:32, 24.28s/epoch]26-12-05 16:50:18.648 - INFO: Learning rate: 4.902202905835906e-06
+26-12-05 16:50:32.305 - INFO: Train epoch 23: bpp_loss: 8.14122e-06 | recon_loss: 0.0032121 | acoustic_quad_loss: 2.33415 | loss: 0.003456
+26-12-05 16:50:41.690 - INFO: Validation epoch 23: Average losses: Loss: 0.5358 | Deriv loss: 0.033264 | F1 Score: 0.486609 | PSNR: 51.474434 | RMSE: 0.682404 | RMSE crop: 0.650037 | ECS: 22.299789 | bpp_loss: 0.0665 | recon_loss: 0.4683 | weighted_recon_loss: 0.4306 | deriv_loss: 0.0333 | lsd_loss: 146207076.5714 | weighted_deriv_loss: 0.0317 | curvature_recon_loss: 0.6973 | soft_peak_loss: 1.1536 | wasserstein_peak_loss: 0.0265 | soft_max_pos_loss: 1.1832 | matched_extrema_pos_loss: 1.6881 | local_extrema_pos_loss: 0.0307 | prominence_recall_loss: 0.1496 | acoustic_quad_loss: 9.7826 | loss: 0.5358 
+Training Progress:   6%|▌         | 24/400 [10:13<2:32:12, 24.29s/epoch]26-12-05 16:50:42.964 - INFO: Learning rate: 4.895281916295183e-06
+26-12-05 16:50:56.206 - INFO: Train epoch 24: bpp_loss: 0 | recon_loss: 0.00336257 | acoustic_quad_loss: 2.62891 | loss: 0.00362809
+26-12-05 16:51:05.574 - INFO: Validation epoch 24: Average losses: Loss: 0.5774 | Deriv loss: 0.032616 | F1 Score: 0.487019 | PSNR: 51.509677 | RMSE: 0.679546 | RMSE crop: 0.646219 | ECS: 22.519922 | bpp_loss: 0.1122 | recon_loss: 0.4642 | weighted_recon_loss: 0.4257 | deriv_loss: 0.0326 | lsd_loss: 136966888.0000 | weighted_deriv_loss: 0.0310 | curvature_recon_loss: 0.6963 | soft_peak_loss: 1.1373 | wasserstein_peak_loss: 0.0270 | soft_max_pos_loss: 1.2125 | matched_extrema_pos_loss: 1.6947 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1444 | acoustic_quad_loss: 9.7884 | loss: 0.5774 
+Training Progress:   6%|▋         | 25/400 [10:37<2:31:55, 24.31s/epoch]26-12-05 16:51:07.320 - INFO: Learning rate: 4.888234910589039e-06
+26-12-05 16:51:20.731 - INFO: Train epoch 25: bpp_loss: 0 | recon_loss: 0.00326759 | acoustic_quad_loss: 2.43413 | loss: 0.00351344
+26-12-05 16:51:30.120 - INFO: Validation epoch 25: Average losses: Loss: 0.5810 | Deriv loss: 0.033038 | F1 Score: 0.485685 | PSNR: 51.445686 | RMSE: 0.684688 | RMSE crop: 0.652437 | ECS: 23.190308 | bpp_loss: 0.1086 | recon_loss: 0.4715 | weighted_recon_loss: 0.4325 | deriv_loss: 0.0330 | lsd_loss: 133202467.4286 | weighted_deriv_loss: 0.0314 | curvature_recon_loss: 0.7040 | soft_peak_loss: 1.1432 | wasserstein_peak_loss: 0.0278 | soft_max_pos_loss: 1.3022 | matched_extrema_pos_loss: 1.6681 | local_extrema_pos_loss: 0.0313 | prominence_recall_loss: 0.1429 | acoustic_quad_loss: 10.0892 | loss: 0.5810 
+Training Progress:   6%|▋         | 26/400 [11:01<2:31:13, 24.26s/epoch]26-12-05 16:51:31.473 - INFO: Learning rate: 4.881062526885307e-06
+26-12-05 16:51:45.294 - INFO: Train epoch 26: bpp_loss: 0 | recon_loss: 0.00321904 | acoustic_quad_loss: 2.34592 | loss: 0.00345598
+26-12-05 16:51:55.415 - INFO: Validation epoch 26: Average losses: Loss: 0.5724 | Deriv loss: 0.033137 | F1 Score: 0.486334 | PSNR: 51.540526 | RMSE: 0.677302 | RMSE crop: 0.644366 | ECS: 22.994043 | bpp_loss: 0.1100 | recon_loss: 0.4614 | weighted_recon_loss: 0.4228 | deriv_loss: 0.0331 | lsd_loss: 135789498.2857 | weighted_deriv_loss: 0.0315 | curvature_recon_loss: 0.6966 | soft_peak_loss: 1.1400 | wasserstein_peak_loss: 0.0272 | soft_max_pos_loss: 1.4498 | matched_extrema_pos_loss: 1.7017 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1428 | acoustic_quad_loss: 9.8960 | loss: 0.5724 
+Training Progress:   7%|▋         | 27/400 [11:26<2:32:05, 24.47s/epoch]26-12-05 16:51:56.416 - INFO: Learning rate: 4.873765411162289e-06
+26-12-05 16:52:09.822 - INFO: Train epoch 27: bpp_loss: 0 | recon_loss: 0.00321812 | acoustic_quad_loss: 2.34367 | loss: 0.00345483
+26-12-05 16:52:19.120 - INFO: Validation epoch 27: Average losses: Loss: 0.5760 | Deriv loss: 0.033434 | F1 Score: 0.486271 | PSNR: 51.541104 | RMSE: 0.677181 | RMSE crop: 0.644283 | ECS: 22.973684 | bpp_loss: 0.1139 | recon_loss: 0.4611 | weighted_recon_loss: 0.4227 | deriv_loss: 0.0334 | lsd_loss: 131946522.2857 | weighted_deriv_loss: 0.0318 | curvature_recon_loss: 0.6931 | soft_peak_loss: 1.1302 | wasserstein_peak_loss: 0.0273 | soft_max_pos_loss: 1.3209 | matched_extrema_pos_loss: 1.6721 | local_extrema_pos_loss: 0.0311 | prominence_recall_loss: 0.1465 | acoustic_quad_loss: 9.7075 | loss: 0.5760 
+Training Progress:   7%|▋         | 28/400 [11:50<2:30:02, 24.20s/epoch]26-12-05 16:52:19.999 - INFO: Learning rate: 4.866344217143811e-06
+26-12-05 16:52:33.759 - INFO: Train epoch 28: bpp_loss: 0 | recon_loss: 0.00321395 | acoustic_quad_loss: 2.33438 | loss: 0.00344973
+26-12-05 16:52:43.037 - INFO: Validation epoch 28: Average losses: Loss: 0.5851 | Deriv loss: 0.033560 | F1 Score: 0.484964 | PSNR: 51.491261 | RMSE: 0.680996 | RMSE crop: 0.648064 | ECS: 23.082596 | bpp_loss: 0.1178 | recon_loss: 0.4662 | weighted_recon_loss: 0.4281 | deriv_loss: 0.0336 | lsd_loss: 134818133.7143 | weighted_deriv_loss: 0.0320 | curvature_recon_loss: 0.6997 | soft_peak_loss: 1.1447 | wasserstein_peak_loss: 0.0275 | soft_max_pos_loss: 1.3320 | matched_extrema_pos_loss: 1.6933 | local_extrema_pos_loss: 0.0312 | prominence_recall_loss: 0.1422 | acoustic_quad_loss: 9.9898 | loss: 0.5851 
+Training Progress:   7%|▋         | 29/400 [12:13<2:29:06, 24.11s/epoch]26-12-05 16:52:43.912 - INFO: Learning rate: 4.858799606233876e-06
+26-12-05 16:52:57.810 - INFO: Train epoch 29: bpp_loss: 9.84772e-08 | recon_loss: 0.00327293 | acoustic_quad_loss: 2.4263 | loss: 0.00351808
+26-12-05 16:53:07.095 - INFO: Validation epoch 29: Average losses: Loss: 0.5285 | Deriv loss: 0.032484 | F1 Score: 0.484338 | PSNR: 51.467568 | RMSE: 0.682777 | RMSE crop: 0.649201 | ECS: 23.185364 | bpp_loss: 0.0589 | recon_loss: 0.4686 | weighted_recon_loss: 0.4294 | deriv_loss: 0.0325 | lsd_loss: 141055622.8571 | weighted_deriv_loss: 0.0309 | curvature_recon_loss: 0.7052 | soft_peak_loss: 1.1883 | wasserstein_peak_loss: 0.0279 | soft_max_pos_loss: 1.4719 | matched_extrema_pos_loss: 1.7220 | local_extrema_pos_loss: 0.0309 | prominence_recall_loss: 0.1394 | acoustic_quad_loss: 10.3472 | loss: 0.5285 
+Training Progress:   8%|▊         | 30/400 [12:38<2:29:17, 24.21s/epoch]26-12-05 16:53:08.341 - INFO: Learning rate: 4.851132247450878e-06
+26-12-05 16:53:22.213 - INFO: Train epoch 30: bpp_loss: 0 | recon_loss: 0.00324917 | acoustic_quad_loss: 2.38891 | loss: 0.00349045
+26-12-05 16:53:31.731 - INFO: Validation epoch 30: Average losses: Loss: 0.5315 | Deriv loss: 0.032653 | F1 Score: 0.486043 | PSNR: 51.531537 | RMSE: 0.677973 | RMSE crop: 0.645632 | ECS: 22.814442 | bpp_loss: 0.0682 | recon_loss: 0.4623 | weighted_recon_loss: 0.4236 | deriv_loss: 0.0327 | lsd_loss: 134376680.0000 | weighted_deriv_loss: 0.0311 | curvature_recon_loss: 0.6971 | soft_peak_loss: 1.1509 | wasserstein_peak_loss: 0.0271 | soft_max_pos_loss: 1.3257 | matched_extrema_pos_loss: 1.6649 | local_extrema_pos_loss: 0.0309 | prominence_recall_loss: 0.1440 | acoustic_quad_loss: 9.8569 | loss: 0.5315 
+Training Progress:   8%|▊         | 31/400 [13:02<2:29:14, 24.27s/epoch]26-12-05 16:53:32.740 - INFO: Learning rate: 4.84334281736141e-06
+26-12-05 16:53:46.500 - INFO: Train epoch 31: bpp_loss: 0 | recon_loss: 0.00323288 | acoustic_quad_loss: 2.37884 | loss: 0.00347315
+26-12-05 16:53:55.982 - INFO: Validation epoch 31: Average losses: Loss: 0.5443 | Deriv loss: 0.032845 | F1 Score: 0.485214 | PSNR: 51.484296 | RMSE: 0.681455 | RMSE crop: 0.648569 | ECS: 22.475382 | bpp_loss: 0.0765 | recon_loss: 0.4667 | weighted_recon_loss: 0.4281 | deriv_loss: 0.0328 | lsd_loss: 134591853.7143 | weighted_deriv_loss: 0.0313 | curvature_recon_loss: 0.6953 | soft_peak_loss: 1.1457 | wasserstein_peak_loss: 0.0268 | soft_max_pos_loss: 1.1872 | matched_extrema_pos_loss: 1.6706 | local_extrema_pos_loss: 0.0306 | prominence_recall_loss: 0.1408 | acoustic_quad_loss: 10.0788 | loss: 0.5443 
+Training Progress:   8%|▊         | 32/400 [13:26<2:28:32, 24.22s/epoch]26-12-05 16:53:56.849 - INFO: Learning rate: 4.835432000013661e-06
+26-12-05 16:54:09.997 - INFO: Train epoch 32: bpp_loss: 0 | recon_loss: 0.00321771 | acoustic_quad_loss: 2.34303 | loss: 0.00345436
+26-12-05 16:54:19.400 - INFO: Validation epoch 32: Average losses: Loss: 0.5554 | Deriv loss: 0.033150 | F1 Score: 0.484677 | PSNR: 51.453442 | RMSE: 0.684035 | RMSE crop: 0.651409 | ECS: 22.810251 | bpp_loss: 0.0838 | recon_loss: 0.4705 | weighted_recon_loss: 0.4308 | deriv_loss: 0.0331 | lsd_loss: 136829757.7143 | weighted_deriv_loss: 0.0316 | curvature_recon_loss: 0.7036 | soft_peak_loss: 1.1464 | wasserstein_peak_loss: 0.0272 | soft_max_pos_loss: 1.3257 | matched_extrema_pos_loss: 1.6391 | local_extrema_pos_loss: 0.0310 | prominence_recall_loss: 0.1436 | acoustic_quad_loss: 10.2452 | loss: 0.5554 
+Training Progress:   8%|▊         | 33/400 [13:50<2:26:44, 23.99s/epoch]26-12-05 16:54:20.310 - INFO: Learning rate: 4.8274004868704195e-06
+26-12-05 16:54:34.443 - INFO: Train epoch 33: bpp_loss: 0 | recon_loss: 0.00320836 | acoustic_quad_loss: 2.33696 | loss: 0.0034444
+26-12-05 16:54:43.827 - INFO: Validation epoch 33: Average losses: Loss: 0.5559 | Deriv loss: 0.033302 | F1 Score: 0.483790 | PSNR: 51.513765 | RMSE: 0.679307 | RMSE crop: 0.646395 | ECS: 22.440550 | bpp_loss: 0.0909 | recon_loss: 0.4640 | weighted_recon_loss: 0.4245 | deriv_loss: 0.0333 | lsd_loss: 131082917.7143 | weighted_deriv_loss: 0.0317 | curvature_recon_loss: 0.6973 | soft_peak_loss: 1.1327 | wasserstein_peak_loss: 0.0265 | soft_max_pos_loss: 1.3686 | matched_extrema_pos_loss: 1.6834 | local_extrema_pos_loss: 0.0303 | prominence_recall_loss: 0.1395 | acoustic_quad_loss: 9.9088 | loss: 0.5559 
+Training Progress:   8%|▊         | 34/400 [14:14<2:27:19, 24.15s/epoch]26-12-05 16:54:44.831 - INFO: Learning rate: 4.819248976741665e-06
+26-12-05 16:54:58.390 - INFO: Train epoch 34: bpp_loss: 1.15866e-05 | recon_loss: 0.0033384 | acoustic_quad_loss: 2.57252 | loss: 0.00360981
+26-12-05 16:55:07.787 - INFO: Validation epoch 34: Average losses: Loss: 0.5069 | Deriv loss: 0.031395 | F1 Score: 0.487525 | PSNR: 51.376144 | RMSE: 0.690294 | RMSE crop: 0.658898 | ECS: 22.338825 | bpp_loss: 0.0265 | recon_loss: 0.4794 | weighted_recon_loss: 0.4413 | deriv_loss: 0.0314 | lsd_loss: 149079548.5714 | weighted_deriv_loss: 0.0299 | curvature_recon_loss: 0.7105 | soft_peak_loss: 1.1001 | wasserstein_peak_loss: 0.0266 | soft_max_pos_loss: 1.0772 | matched_extrema_pos_loss: 1.6846 | local_extrema_pos_loss: 0.0306 | prominence_recall_loss: 0.1412 | acoustic_quad_loss: 10.5054 | loss: 0.5069 
+Training Progress:   9%|▉         | 35/400 [14:38<2:26:24, 24.07s/epoch]26-12-05 16:55:08.707 - INFO: Learning rate: 4.810978175716782e-06
+26-12-05 16:55:22.473 - INFO: Train epoch 35: bpp_loss: 0 | recon_loss: 0.00339623 | acoustic_quad_loss: 2.67875 | loss: 0.00366679

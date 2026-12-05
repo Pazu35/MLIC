@@ -8,6 +8,9 @@ from MLIC.MLIC.utils.metrics import compute_psnr, get_f1_score
 from MLIC.MLIC.utils.utils import *
 
 
+
+CROP = 8  # cells removed on each horizontal border, as in the evaluation (test_metrics.py crop)
+
 def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_val, tb_logger, validation=True):
     model.eval()
     device = next(model.parameters()).device
@@ -21,6 +24,7 @@ def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_va
     aux_loss = AverageMeter()
     psnr = AverageMeter()
     rmse_loss = AverageMeter()
+    rmse_crop_loss = AverageMeter()  # RMSE over the window cropped by CROP cells (evaluation window, 3 Dec 2026)
     ecs_loss = AverageMeter()
 
     rgb_psnr = AverageMeter()
@@ -151,6 +155,7 @@ def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_va
             bpp_loss.update(out_criterion["bpp_loss"].item())
 
             rmse_loss.update(torch.sqrt(F.mse_loss(out_net['x_hat'], d)))
+            rmse_crop_loss.update(torch.sqrt(F.mse_loss(out_net['x_hat'][..., CROP:-CROP, CROP:-CROP], d[..., CROP:-CROP, CROP:-CROP])))
 
             ecs = np.abs(depth_array[torch.argmax(out_net['x_hat'],dim=1).detach().cpu()] - depth_array[torch.argmax(d,dim=1).detach().cpu()])
             ecs_loss.update(ecs.mean())
@@ -174,6 +179,7 @@ def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_va
     tb_logger.add_scalar('{}'.format(f'[{stage}]: aux_loss'), aux_loss.avg, epoch + 1)
     tb_logger.add_scalar('{}'.format(f'[{stage}]: loss'), loss.avg, epoch + 1)
     tb_logger.add_scalar('{}'.format(f'[{stage}]: rmse_loss'), rmse_loss.avg, epoch + 1)
+    tb_logger.add_scalar('{}'.format(f'[{stage}]: rmse_crop_loss'), rmse_crop_loss.avg, epoch + 1)
     tb_logger.add_scalar('{}'.format(f'[{stage}]: ecs_loss'), ecs_loss.avg, epoch + 1)
 
     for key, meter in criterion_losses.items():
@@ -190,7 +196,7 @@ def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_va
     
 
 
-    loss_dict = {"loss": loss.avg, "bpp_loss": bpp_loss.avg, "deriv_loss": deriv_loss.avg, "f1_score": f1_score.avg, "psnr": psnr.avg, "rmse_loss": rmse_loss.avg, "ecs_loss": ecs_loss.avg, "rgb_psnr": rgb_psnr.avg, "rgb_rmse_loss": rgb_rmse_loss.avg}
+    loss_dict = {"loss": loss.avg, "bpp_loss": bpp_loss.avg, "deriv_loss": deriv_loss.avg, "f1_score": f1_score.avg, "psnr": psnr.avg, "rmse_loss": rmse_loss.avg, "rmse_crop_loss": rmse_crop_loss.avg, "ecs_loss": ecs_loss.avg, "rgb_psnr": rgb_psnr.avg, "rgb_rmse_loss": rgb_rmse_loss.avg}
     # criterion terms (e.g. recon_loss, read by the target-RMSE checkpoint rule, 19 Nov 2026)
     loss_dict.update({k: m.avg for k, m in criterion_losses.items() if k not in loss_dict})
 
@@ -210,6 +216,7 @@ def test_one_epoch(epoch, test_dataloader, model, criterion, save_dir, logger_va
         f"F1 Score: {f1_score.avg:.6f} | "
         f"PSNR: {psnr.avg:.6f} | "
         f"RMSE: {rmse_loss.avg:.6f} | "
+        f"RMSE crop: {rmse_crop_loss.avg:.6f} | "
         f"ECS: {ecs_loss.avg:.6f} | "
         f"{criterion_log} "
     )
