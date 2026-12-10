@@ -799,7 +799,9 @@ if __name__ == '__main__':
     SLICES = int(env("SLICES", "6"))
     NORM = env("NORM", "mean_std_along_depth")  # min_max | mean_std | min_max_along_depth | mean_std_along_depth
     CR = float(env("CR", "10000"))  # cr_treshold (rate floor, native field)
-    CTX_ON = env("CTX", "on") != "off"  # CTX=off: all four entropy-model contexts off
+    CTX = env("CTX", "on")  # off: all four entropy-model contexts off; globals_off: global inter + intra off (R2-09)
+    assert CTX in ("on", "off", "globals_off"), CTX
+    CTX_ON = CTX == "on"
     TRANSFORM_ONLY = env("QUANT", "1") == "0"  # QUANT=0: g_a/g_s only, float latent M = 4 (CR 10048), no rate (E5)
     sys.argv = [
         "train.py",
@@ -935,8 +937,8 @@ if __name__ == '__main__':
     assert TRANSFORM_ONLY or cfg["M"] % (16 * cfg["slice_num"]) == 0, "M must be a multiple of 16 x slice_num (global inter-context heads)"
     cfg["context_window"] = 5
     cfg['act'] = torch.nn.GELU
-    cfg["enable_channel_context"] = CTX_ON
-    cfg["enable_local_context"] = CTX_ON
+    cfg["enable_channel_context"] = CTX != "off"
+    cfg["enable_local_context"] = CTX != "off"
     cfg["enable_global_inter_context"] = CTX_ON
     cfg["enable_global_intra_context"] = CTX_ON
 
