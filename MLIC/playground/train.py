@@ -1004,7 +1004,12 @@ if __name__ == '__main__':
                 manage_nan="supress_with_max_depth",
                 reshape=["factor_64"],
                 days_split={"method":  "alternate_days", "value": (7,60), "n_gap": 10},
-                filtering=False,
+                # FILTER (15 Dec 2026, sec:pretreatments): "" = off; "gauss<sigma_m>" = Gaussian in metres;
+                # "butter<Wn>" = historical Butterworth on the level index. Applied to train AND test fields.
+                filtering=bool(env("FILTER", "")),
+                filter_domain="metres" if env("FILTER", "").startswith("gauss") else "index",
+                filter_sigma_m=float(env("FILTER", "gauss10")[5:]) if env("FILTER", "").startswith("gauss") else 10.0,
+                filter_cutoff=float(env("FILTER")[6:]) if env("FILTER", "").startswith("butter") else 0.1,
                 depth_grid="native", #"native" uniform #equidistributed
                 n_depth_levels=None, #157 #96 #64
                 #uniform_z=False,
