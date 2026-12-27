@@ -1,0 +1,214 @@
+/var/spool/slurm/slurmd/job109694/slurm_script: 4: source: Permission denied
+/var/spool/slurm/slurmd/job109694/slurm_script: 4: source: Permission denied
+Matplotlib is building the font cache; this may take a moment.
+Managing NaNs for train/test DAs...
+Applying factor_64 padding/interpolation for train/test DAs...
+Selecting days for train/test DAs...
+Computing and applying normalization (normalize_per_split=True)...
+  Computing normalization stats from train split...
+  Computing normalization stats from val split...
+  Computing normalization stats from test split...
+Reconstructing normalized train/test DAs...
+Attaching season_idx and depth attributes to train/test DAs...
+Attaching SST data to train/test DAs...
+Storing final processed train/test DAs...
+Creating torch datasets for train/val/test DAs...
+Experiment configuration saved to: /Odyssey/private/o23gauvr/code/MLIC/experiments/back_to_the_future/ch3/FT_quadM1b_r0.3_f1/fixed_weight_loss_64_96_1.0_CR_10000.0_enatl_natl__mean_std_along_depth/20261223_022229/experiment_config.log
+[INFO] loss_params: {'method': 'fixed_weight', 'loss_dict': {'recon': 1.0, 'weighted_recon': 0.0, 'deriv': 0.0, 'weighted_deriv': 0.0, 'curvature_recon': 0.0, 'soft_peak': 0.0, 'lsd': 0.0, 'wasserstein_peak': 0.0, 'soft_max_pos': 0.0, 'matched_extrema_pos': 0.0, 'local_extrema_pos': 0.0, 'prominence_recall': 0.0, 'acoustic_recon': 0.0, 'acoustic_quad': 1.0, 'grad_phys': 0.0}, 'structure_params': {'search_m': 10.0, 'capture_m': 40.0, 'local_beta': 4.0, 'pos_scale_m': 50.0, 'prominence_scales_m': [10.0, 25.0, 50.0, 100.0], 'min_prominence_frac': 0.05}, 'extrema_method': 'minmax', 'cr_treshold': 10000.0, 'rate_reference_bits_per_level': None, 'recon_treshold': None, 'lmbda': 1.0, 'use_smoothl1': False, 'use_factor_weights': True, 'factor_warmup_epochs': 1, 'acoustic_matrix': array([[0.0002927 , 0.00031402, 0.00035674, ..., 0.        , 0.        ,
+        0.        ],
+       [0.00031402, 0.00033689, 0.00038272, ..., 0.        , 0.        ,
+        0.        ],
+       [0.00035674, 0.00038272, 0.00043479, ..., 0.        , 0.        ,
+        0.        ],
+       ...,
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ],
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ],
+       [0.        , 0.        , 0.        , ..., 0.        , 0.        ,
+        0.        ]], shape=(157, 157), dtype=float32)}
+/Odyssey/private/o23gauvr/miniforge3/envs/fsc/lib/python3.11/site-packages/torch/functional.py:513: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /opt/conda/conda-bld/pytorch_1720538435607/work/aten/src/ATen/native/TensorShape.cpp:3609.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[loss] terms with non-zero weight: {'recon': 1.0, 'acoustic_quad': 1.0}
+Traceback (most recent call last):
+  File "/Odyssey/private/o23gauvr/code/MLIC/MLIC/playground/train.py", line 1180, in <module>
+    main(datamodule,cfg,loss_params,checkpoint_dir_name)
+  File "/Odyssey/private/o23gauvr/code/MLIC/MLIC/playground/train.py", line 365, in main
+    load_res = net.load_state_dict(checkpoint['state_dict'], strict=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Odyssey/private/o23gauvr/code/MLIC/MLIC/models/mlicpp.py", line 607, in load_state_dict
+    return super().load_state_dict(state_dict, strict=strict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Odyssey/private/o23gauvr/code/compressai/compressai/models/base.py", line 116, in load_state_dict
+    return nn.Module.load_state_dict(self, state_dict, strict=strict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Odyssey/private/o23gauvr/miniforge3/envs/fsc/lib/python3.11/site-packages/torch/nn/modules/module.py", line 2215, in load_state_dict
+    raise RuntimeError('Error(s) in loading state_dict for {}:\n\t{}'.format(
+RuntimeError: Error(s) in loading state_dict for MLICPlusPlus:
+	size mismatch for local_context.0.qkv_proj.weight: copying a param with shape torch.Size([48, 16]) from checkpoint, the shape in current model is torch.Size([96, 32]).
+	size mismatch for local_context.0.qkv_proj.bias: copying a param with shape torch.Size([48]) from checkpoint, the shape in current model is torch.Size([96]).
+	size mismatch for local_context.0.proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, the shape in current model is torch.Size([64, 64]).
+	size mismatch for local_context.0.proj.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.0.mlp.fc1.weight: copying a param with shape torch.Size([64, 32]) from checkpoint, the shape in current model is torch.Size([128, 64]).
+	size mismatch for local_context.0.mlp.fc1.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for local_context.0.mlp.fc2.weight: copying a param with shape torch.Size([32, 64]) from checkpoint, the shape in current model is torch.Size([64, 128]).
+	size mismatch for local_context.0.mlp.fc2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.0.norm1.weight: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.0.norm1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.0.norm2.weight: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.0.norm2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.0.fusion.weight: copying a param with shape torch.Size([32, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([64, 32, 5, 5]).
+	size mismatch for local_context.0.fusion.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.1.qkv_proj.weight: copying a param with shape torch.Size([48, 16]) from checkpoint, the shape in current model is torch.Size([96, 32]).
+	size mismatch for local_context.1.qkv_proj.bias: copying a param with shape torch.Size([48]) from checkpoint, the shape in current model is torch.Size([96]).
+	size mismatch for local_context.1.proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, the shape in current model is torch.Size([64, 64]).
+	size mismatch for local_context.1.proj.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.1.mlp.fc1.weight: copying a param with shape torch.Size([64, 32]) from checkpoint, the shape in current model is torch.Size([128, 64]).
+	size mismatch for local_context.1.mlp.fc1.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for local_context.1.mlp.fc2.weight: copying a param with shape torch.Size([32, 64]) from checkpoint, the shape in current model is torch.Size([64, 128]).
+	size mismatch for local_context.1.mlp.fc2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.1.norm1.weight: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.1.norm1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.1.norm2.weight: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.1.norm2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.1.fusion.weight: copying a param with shape torch.Size([32, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([64, 32, 5, 5]).
+	size mismatch for local_context.1.fusion.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.2.qkv_proj.weight: copying a param with shape torch.Size([48, 16]) from checkpoint, the shape in current model is torch.Size([96, 32]).
+	size mismatch for local_context.2.qkv_proj.bias: copying a param with shape torch.Size([48]) from checkpoint, the shape in current model is torch.Size([96]).
+	size mismatch for local_context.2.proj.weight: copying a param with shape torch.Size([32, 32]) from checkpoint, the shape in current model is torch.Size([64, 64]).
+	size mismatch for local_context.2.proj.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.2.mlp.fc1.weight: copying a param with shape torch.Size([64, 32]) from checkpoint, the shape in current model is torch.Size([128, 64]).
+	size mismatch for local_context.2.mlp.fc1.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for local_context.2.mlp.fc2.weight: copying a param with shape torch.Size([32, 64]) from checkpoint, the shape in current model is torch.Size([64, 128]).
+	size mismatch for local_context.2.mlp.fc2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.2.norm1.weight: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.2.norm1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for local_context.2.norm2.weight: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.2.norm2.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for local_context.2.fusion.weight: copying a param with shape torch.Size([32, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([64, 32, 5, 5]).
+	size mismatch for local_context.2.fusion.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for channel_context.1.fushion.0.weight: copying a param with shape torch.Size([192, 16, 3, 3]) from checkpoint, the shape in current model is torch.Size([192, 32, 3, 3]).
+	size mismatch for channel_context.1.fushion.4.weight: copying a param with shape torch.Size([64, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 128, 3, 3]).
+	size mismatch for channel_context.1.fushion.4.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for channel_context.2.fushion.0.weight: copying a param with shape torch.Size([192, 32, 3, 3]) from checkpoint, the shape in current model is torch.Size([192, 64, 3, 3]).
+	size mismatch for channel_context.2.fushion.4.weight: copying a param with shape torch.Size([64, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 128, 3, 3]).
+	size mismatch for channel_context.2.fushion.4.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_inter_context.1.keys.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_inter_context.1.keys.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.keys.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_inter_context.1.keys.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.queries.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_inter_context.1.queries.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.queries.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_inter_context.1.queries.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.values.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_inter_context.1.values.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.values.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_inter_context.1.values.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_inter_context.1.reprojection.weight: copying a param with shape torch.Size([48, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([96, 32, 5, 5]).
+	size mismatch for global_inter_context.1.reprojection.bias: copying a param with shape torch.Size([48]) from checkpoint, the shape in current model is torch.Size([96]).
+	size mismatch for global_inter_context.1.mlp.0.weight: copying a param with shape torch.Size([64, 48, 1, 1]) from checkpoint, the shape in current model is torch.Size([128, 96, 1, 1]).
+	size mismatch for global_inter_context.1.mlp.0.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_inter_context.1.mlp.2.weight: copying a param with shape torch.Size([64, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 1, 3, 3]).
+	size mismatch for global_inter_context.1.mlp.2.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_inter_context.1.mlp.4.weight: copying a param with shape torch.Size([32, 64, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for global_inter_context.1.mlp.4.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.1.skip.weight: copying a param with shape torch.Size([32, 48, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 96, 1, 1]).
+	size mismatch for global_inter_context.1.skip.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.keys.0.weight: copying a param with shape torch.Size([32, 32, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 64, 1, 1]).
+	size mismatch for global_inter_context.2.keys.0.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.keys.1.weight: copying a param with shape torch.Size([32, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([64, 1, 3, 3]).
+	size mismatch for global_inter_context.2.keys.1.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.queries.0.weight: copying a param with shape torch.Size([32, 32, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 64, 1, 1]).
+	size mismatch for global_inter_context.2.queries.0.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.queries.1.weight: copying a param with shape torch.Size([32, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([64, 1, 3, 3]).
+	size mismatch for global_inter_context.2.queries.1.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.values.0.weight: copying a param with shape torch.Size([32, 32, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 64, 1, 1]).
+	size mismatch for global_inter_context.2.values.0.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.values.1.weight: copying a param with shape torch.Size([32, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([64, 1, 3, 3]).
+	size mismatch for global_inter_context.2.values.1.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.reprojection.weight: copying a param with shape torch.Size([48, 32, 5, 5]) from checkpoint, the shape in current model is torch.Size([96, 64, 5, 5]).
+	size mismatch for global_inter_context.2.reprojection.bias: copying a param with shape torch.Size([48]) from checkpoint, the shape in current model is torch.Size([96]).
+	size mismatch for global_inter_context.2.mlp.0.weight: copying a param with shape torch.Size([64, 48, 1, 1]) from checkpoint, the shape in current model is torch.Size([128, 96, 1, 1]).
+	size mismatch for global_inter_context.2.mlp.0.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_inter_context.2.mlp.2.weight: copying a param with shape torch.Size([64, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 1, 3, 3]).
+	size mismatch for global_inter_context.2.mlp.2.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_inter_context.2.mlp.4.weight: copying a param with shape torch.Size([32, 64, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for global_inter_context.2.mlp.4.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_inter_context.2.skip.weight: copying a param with shape torch.Size([32, 48, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 96, 1, 1]).
+	size mismatch for global_inter_context.2.skip.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_intra_context.1.keys.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.1.keys.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.keys.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.1.keys.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.queries.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.1.queries.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.queries.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.1.queries.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.values.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.1.values.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.values.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.1.values.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.1.reprojection.weight: copying a param with shape torch.Size([32, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([64, 32, 5, 5]).
+	size mismatch for global_intra_context.1.reprojection.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_intra_context.1.mlp.0.weight: copying a param with shape torch.Size([64, 32, 1, 1]) from checkpoint, the shape in current model is torch.Size([128, 64, 1, 1]).
+	size mismatch for global_intra_context.1.mlp.0.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_intra_context.1.mlp.2.weight: copying a param with shape torch.Size([64, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 1, 3, 3]).
+	size mismatch for global_intra_context.1.mlp.2.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_intra_context.1.mlp.4.weight: copying a param with shape torch.Size([32, 64, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for global_intra_context.1.mlp.4.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_intra_context.2.keys.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.2.keys.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.keys.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.2.keys.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.queries.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.2.queries.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.queries.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.2.queries.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.values.0.weight: copying a param with shape torch.Size([16, 16, 1, 1]) from checkpoint, the shape in current model is torch.Size([32, 32, 1, 1]).
+	size mismatch for global_intra_context.2.values.0.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.values.1.weight: copying a param with shape torch.Size([16, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 1, 3, 3]).
+	size mismatch for global_intra_context.2.values.1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for global_intra_context.2.reprojection.weight: copying a param with shape torch.Size([32, 16, 5, 5]) from checkpoint, the shape in current model is torch.Size([64, 32, 5, 5]).
+	size mismatch for global_intra_context.2.reprojection.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for global_intra_context.2.mlp.0.weight: copying a param with shape torch.Size([64, 32, 1, 1]) from checkpoint, the shape in current model is torch.Size([128, 64, 1, 1]).
+	size mismatch for global_intra_context.2.mlp.0.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_intra_context.2.mlp.2.weight: copying a param with shape torch.Size([64, 1, 3, 3]) from checkpoint, the shape in current model is torch.Size([128, 1, 3, 3]).
+	size mismatch for global_intra_context.2.mlp.2.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for global_intra_context.2.mlp.4.weight: copying a param with shape torch.Size([32, 64, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for global_intra_context.2.mlp.4.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_anchor.0.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_anchor.0.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_anchor.1.fusion.0.weight: copying a param with shape torch.Size([320, 288, 1, 1]) from checkpoint, the shape in current model is torch.Size([320, 384, 1, 1]).
+	size mismatch for entropy_parameters_anchor.1.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_anchor.1.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_anchor.2.fusion.0.weight: copying a param with shape torch.Size([320, 288, 1, 1]) from checkpoint, the shape in current model is torch.Size([320, 384, 1, 1]).
+	size mismatch for entropy_parameters_anchor.2.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_anchor.2.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_nonanchor.0.fusion.0.weight: copying a param with shape torch.Size([320, 224, 1, 1]) from checkpoint, the shape in current model is torch.Size([320, 256, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.0.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.0.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_nonanchor.1.fusion.0.weight: copying a param with shape torch.Size([320, 352, 1, 1]) from checkpoint, the shape in current model is torch.Size([320, 512, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.1.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.1.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for entropy_parameters_nonanchor.2.fusion.0.weight: copying a param with shape torch.Size([320, 352, 1, 1]) from checkpoint, the shape in current model is torch.Size([320, 512, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.2.fusion.6.weight: copying a param with shape torch.Size([32, 128, 1, 1]) from checkpoint, the shape in current model is torch.Size([64, 128, 1, 1]).
+	size mismatch for entropy_parameters_nonanchor.2.fusion.6.bias: copying a param with shape torch.Size([32]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for lrp_anchor.0.lrp_transform.0.weight: copying a param with shape torch.Size([224, 112, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 128, 3, 3]).
+	size mismatch for lrp_anchor.0.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_anchor.0.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for lrp_anchor.1.lrp_transform.0.weight: copying a param with shape torch.Size([224, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 160, 3, 3]).
+	size mismatch for lrp_anchor.1.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_anchor.1.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for lrp_anchor.2.lrp_transform.0.weight: copying a param with shape torch.Size([224, 144, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 192, 3, 3]).
+	size mismatch for lrp_anchor.2.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_anchor.2.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for lrp_nonanchor.0.lrp_transform.0.weight: copying a param with shape torch.Size([224, 112, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 128, 3, 3]).
+	size mismatch for lrp_nonanchor.0.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_nonanchor.0.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for lrp_nonanchor.1.lrp_transform.0.weight: copying a param with shape torch.Size([224, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 160, 3, 3]).
+	size mismatch for lrp_nonanchor.1.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_nonanchor.1.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).
+	size mismatch for lrp_nonanchor.2.lrp_transform.0.weight: copying a param with shape torch.Size([224, 144, 3, 3]) from checkpoint, the shape in current model is torch.Size([224, 192, 3, 3]).
+	size mismatch for lrp_nonanchor.2.lrp_transform.4.weight: copying a param with shape torch.Size([16, 128, 3, 3]) from checkpoint, the shape in current model is torch.Size([32, 128, 3, 3]).
+	size mismatch for lrp_nonanchor.2.lrp_transform.4.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([32]).

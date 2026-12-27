@@ -1016,6 +1016,14 @@ class FixedWeightSSPLoss(StructureLossMixin, nn.Module):
                 e = self._physical(pred) - self._physical(target)  # m/s
                 n = e.shape[0] * e.shape[2] * e.shape[3]
                 terms["acoustic_quad"] = torch.einsum("nchw,cd,ndhw->", e, m.to(e), e) / n
+        if "grad_phys" in wanted:
+            # ch. 3 (19 Dec 2026): MSE of the physical vertical gradient dc/dz, in s^-1 squared, every level
+            # interval weighted equally (so the dense upper levels dominate, as in recon).
+            if self._depth_m.numel() == 0:
+                raise ValueError("grad_phys needs depth_array in the loss constructor")
+            dz = torch.diff(self._depth_m.to(device=pred.device, dtype=pred.dtype)).view(1, -1, 1, 1)
+            g = torch.diff(self._physical(pred) - self._physical(target), dim=1) / dz
+            terms["grad_phys"] = g.square().mean()
         if "smse" in wanted:
             if self._depth_m.numel() == 0:
                 raise ValueError("smse needs depth_array in the loss constructor")
@@ -1244,7 +1252,7 @@ class FixedWeightSSPLoss(StructureLossMixin, nn.Module):
         Terms not in ``names`` keep their factor weights. Call after
         :meth:`apply_factor_weights`; can be called again later to re-calibrate.
         """
-        names = [n for n in (names or STRUCTURE_LOSS_TERMS + ("acoustic_recon", "acoustic_quad"))
+        names = [n for n in (names or STRUCTURE_LOSS_TERMS + ("acoustic_recon", "acoustic_quad", "grad_phys"))
                  if float(self.loss_dict.get(n, 0.0) or 0.0) > 0]
         if not names or "recon" not in self.loss_dict:
             return {}
@@ -2032,3 +2040,12 @@ if __name__ == "__main__":
     except ValueError:
         pass
     print("acoustic_recon ok, acoustic_quad ok")
+    # grad_phys: a slope error of 0.01 s^-1 everywhere gives 1e-4 s^-2
+    crit = FixedWeightSSPLoss(loss_dict={"recon": 1.0, "grad_phys": 1.0}, use_smoothl1=False, lmbda=1.0, depth_array=z,
+                              norm_stats={"method": "mean_std_along_depth", "params": params})
+    s_k = crit._norm_scale.expand(1, 8, 1, 1)
+    zz = torch.as_tensor(z, dtype=torch.float32).view(1, 8, 1, 1)
+    truth = torch.randn(2, 8, 3, 4)
+    t = crit._liang_terms(truth + 0.01 * zz / s_k, truth, {"grad_phys"})
+    assert torch.isclose(t["grad_phys"], torch.tensor(1e-4), rtol=1e-3), t
+    print("grad_phys ok")

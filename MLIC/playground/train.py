@@ -499,6 +499,15 @@ def main(dm,config, loss_params,checkpoint_dir_name):
                                     os.path.join('/Odyssey/private/o23gauvr/code/MLIC/experiments', checkpoint_dir_name, 'val_images', 'epoch0'),
                                     logger_val, tb_logger)
         print(f"[VAL0] before training: {loss_dict0}", flush=True)
+    # ch. 3 (18 Dec 2026): distortion constraint instead of a fixed rho. RMSE_TOL = eps: keep the val RMSE within
+    # (1 + eps) x that of the loaded weights; rho (the aux/recon gradient ratio) is adapted after every epoch.
+    rmse_tol = float(os.environ["RMSE_TOL"]) if os.environ.get("RMSE_TOL") else None
+    if rmse_tol is not None:
+        assert args.grad_weighting and args.checkpoint, "RMSE_TOL needs GRAD_RATIO (initial rho) and CKPT"
+        rmse_ref = test_one_epoch(-1, val_dataloader, net, criterion,
+                                  os.path.join('/Odyssey/private/o23gauvr/code/MLIC/experiments', checkpoint_dir_name,
+                                               'val_images', 'ref'), logger_val, tb_logger)['rmse_loss']
+        logger_train.info(f"RMSE constraint: reference val RMSE {rmse_ref:.4f}, tolerance {rmse_tol}")
     for epoch in tqdm(range(start_epoch, args.epochs), desc="Training Progress", unit="epoch"):
         logger_train.info(f"Learning rate: {optimizer.param_groups[0]['lr']}")
 
@@ -513,7 +522,7 @@ def main(dm,config, loss_params,checkpoint_dir_name):
                 if args.grad_weighting:
                     criterion.apply_gradient_weights(
                         net, train_dataloader, device, ratio=args.grad_weight_ratio,
-                        n_batches=args.grad_weight_batches, logger=logger_train)
+                        n_batches=args.grad_weight_batches, logger=logger_train, names=GRAD_TERMS)
             elif (args.grad_weighting and args.grad_weight_every > 0
                   and criterion._factor_weights_applied
                   and epoch > criterion.factor_warmup_epochs
@@ -521,7 +530,7 @@ def main(dm,config, loss_params,checkpoint_dir_name):
                 logger_train.info(f"Re-calibrating gradient-norm weights at epoch {epoch}...")
                 criterion.apply_gradient_weights(
                     net, train_dataloader, device, ratio=args.grad_weight_ratio,
-                    n_batches=args.grad_weight_batches, logger=logger_train)
+                    n_batches=args.grad_weight_batches, logger=logger_train, names=GRAD_TERMS)
 
         current_step = train_one_epoch(
             net,
@@ -548,6 +557,15 @@ def main(dm,config, loss_params,checkpoint_dir_name):
         tb_logger.add_scalar('{}'.format('[train]: lr'), optimizer.param_groups[0]['lr'], epoch + 1)
         save_dir = os.path.join('/Odyssey/private/o23gauvr/code/MLIC/experiments', checkpoint_dir_name, 'val_images', '%03d' % (epoch + 1))
         loss_dict = test_one_epoch(epoch, val_dataloader, net, criterion, save_dir, logger_val, tb_logger)
+        if rmse_tol is not None and criterion._factor_weights_applied:
+            rho = rho_step(args.grad_weight_ratio, loss_dict['rmse_loss'], rmse_ref, rmse_tol)
+            for n in criterion.active_weights:
+                if n != "recon":
+                    criterion.active_weights[n] *= rho / args.grad_weight_ratio
+            args.grad_weight_ratio = rho
+            logger_train.info(f"RMSE constraint: val RMSE {loss_dict['rmse_loss']:.4f} (ref {rmse_ref:.4f}, "
+                              f"tol {rmse_tol:.3f}) -> rho {rho:.4f}")
+            tb_logger.add_scalar('[train]: rho', rho, epoch + 1)
 
         lr_scheduler.step(epoch) #lr_scheduler.step(epoch)
 
@@ -687,6 +705,13 @@ def main(dm,config, loss_params,checkpoint_dir_name):
     logger_train.info(f"Test set metrics after training: {test_metrics}")
     
 
+def rho_step(rho, rmse, rmse_ref, tol, kappa=0.5, lo=1e-3, hi=10.0):
+    """Multiplicative dual step on rho: grow it while the RMSE excess is below tol, shrink it above.
+    The violation is in units of tol, the step clipped to [1/2, 2] per epoch."""
+    viol = (rmse / rmse_ref - 1.0 - tol) / tol
+    return float(min(hi, max(lo, rho * math.exp(-kappa * max(-2.0, min(2.0, viol))))))
+
+
 def train_one_epoch(
     model, criterion, train_dataloader, optimizer, aux_optimizer, loss_optimizer, epoch, clip_max_norm, logger_train, tb_logger, current_step, gradient_accumulation_steps=1, verbose=False,
     grad_logger=None,
@@ -799,6 +824,8 @@ if __name__ == '__main__':
     SLICES = int(env("SLICES", "6"))
     NORM = env("NORM", "mean_std_along_depth")  # min_max | mean_std | min_max_along_depth | mean_std_along_depth
     CR = float(env("CR", "10000"))  # cr_treshold (rate floor, native field)
+    GRID = env("GRID", "native")  # native | uniform | equidistributed (equidistributed_grid_mse Task 0, 23 Dec 2026)
+    NLEV = int(env("NLEV", "0")) or None  # 157 / 96 / 64; None = native level count
     CTX = env("CTX", "on")  # off: all four entropy-model contexts off; globals_off: global inter + intra off (R2-09)
     assert CTX in ("on", "off", "globals_off"), CTX
     CTX_ON = CTX == "on"
@@ -829,6 +856,11 @@ if __name__ == '__main__':
     ]
     if env("GRAD_RATIO"):  # chapter 3 (21 Nov 2026): structure terms at a gradient-norm ratio to recon, refreshed every 100 epochs
         sys.argv += ["--grad_weighting", "--grad_weight_ratio", env("GRAD_RATIO"), "--grad_weight_every", env("GRAD_EVERY", "100")]
+    # GRAD_TERMS="deriv,weighted_deriv" (25 Dec 2026): terms put at ratio GRAD_RATIO; unset = the default list of
+    # apply_gradient_weights (structure, acoustic, grad_phys terms), so earlier runs are unchanged.
+    GRAD_TERMS = [t for t in env("GRAD_TERMS", "").split(",") if t] or None
+    if env("GRAD_PROJ") == "1":  # ch. 3 (18 Dec 2026): project out the aux gradient's conflict with recon (PCGrad-like)
+        sys.argv += ["--grad_projection"]
     if env("CKPT"):  # fine-tune from these weights (C3: MLIC/checkpoints/mlicpp_mse_q5_2960000.pth.tar)
         sys.argv += ["--checkpoint", env("CKPT")]
 
@@ -862,6 +894,7 @@ if __name__ == '__main__':
                     "prominence_recall": 0.0,
                     "acoustic_recon": 0.0,        # ch. 3: physical MSE weighted by k-kernel S(z); needs ACOUSTIC_W
                     "acoustic_quad": 0.0,         # ch. 3: e^T M e, k-kernel Gauss-Newton metric; needs ACOUSTIC_M
+                    "grad_phys": 0.0,             # ch. 3 (19 Dec 2026): MSE of the physical dc/dz (s^-2)
         },
         "structure_params": {
                              # matched_extrema_pos only (E1 as run); inert otherwise
@@ -917,6 +950,9 @@ if __name__ == '__main__':
         unknown = set(extra) - set(loss_params["loss_dict"])
         assert not unknown, f"LOSS_TERMS: unknown loss_dict keys {unknown}"
         loss_params["loss_dict"].update(extra)
+    if GRAD_TERMS:  # a misspelt or inactive term would silently keep its factor weight
+        bad = [t for t in GRAD_TERMS if not float(loss_params["loss_dict"].get(t, 0) or 0) > 0]
+        assert not bad, f"GRAD_TERMS: not active in loss_dict: {bad}"
     if env("ACOUSTIC_W"):  # ch. 3: npz with w (157,) and z from FASCINATION/pickle/k_kernel/acoustic_w.npz
         import numpy as np
         loss_params["acoustic_weights"] = np.load(env("ACOUSTIC_W"))["w"]
@@ -1010,8 +1046,8 @@ if __name__ == '__main__':
                 filter_domain="metres" if env("FILTER", "").startswith("gauss") else "index",
                 filter_sigma_m=float(env("FILTER", "gauss10")[5:]) if env("FILTER", "").startswith("gauss") else 10.0,
                 filter_cutoff=float(env("FILTER")[6:]) if env("FILTER", "").startswith("butter") else 0.1,
-                depth_grid="native", #"native" uniform #equidistributed
-                n_depth_levels=None, #157 #96 #64
+                depth_grid=GRID,  # env GRID, default native
+                n_depth_levels=NLEV,  # env NLEV, default None
                 #uniform_z=False,
                 shuffle=True,
                 rgb=rgb,
